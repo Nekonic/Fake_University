@@ -1,0 +1,534 @@
+﻿
+html, body
+{
+  position:absolute;
+  width:100%;
+  height:100%;
+  font:12pt Verdana;
+
+  -moz-user-select:none;
+  -webkit-user-select:none;
+  -ms-user-select:none;
+}
+
+div
+{
+  position:absolute;
+  box-sizing:border-box;
+  overflow:hidden;
+  background-origin:padding-box;
+  background-repeat:no-repeat;
+  white-space : pre;
+  -moz-user-select:-moz-none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-appearance:none;
+  -webkit-tap-highlight-color:rgba(0,0,0,0);
+  outline:none;
+}
+
+table
+{
+  position:absolute;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+
+input
+{
+  position:absolute;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+
+img
+{
+  position:absolute;
+  box-sizing:border-box;
+}
+
+textarea::-webkit-scrollbar { display: none; }
+
+
+.nexacontainer
+{
+  position:absolute;
+  left:0px;
+  top:0px;
+  width:100%;
+  height:100%;
+}
+.nexacontainer.withvscroll
+{
+  right:14px;
+}
+.nexacontainer.withhscroll
+{
+  bottom:14px;
+}
+.nexacontainer.withbothscroll
+{
+  right:14px;
+  bottom:14px;
+}
+
+.nexalefttop
+{
+  left:0px;
+  top:0px;
+  background-repeat:no-repeat;
+  background-position:left top;
+  font-size:1px;
+}
+.nexaleftbottom
+{
+  left:0px;
+  bottom:0px;
+  background-repeat:no-repeat;
+  background-position:left bottom;
+  font-size:1px;
+}
+.nexarightbottom
+{
+  right:0px;
+  bottom:0px;
+  background-repeat:no-repeat;
+  background-position:right bottom;
+  font-size:1px;
+}
+.nexarighttop
+{
+  right:0px;
+  top:0px;
+  background-repeat:no-repeat;
+  background-position:right top;
+}
+.nexaedge
+{
+  width:100%;
+  height:100%;
+}
+.nexamodaloverlay
+{
+  width:100%;
+  height:100%;
+}
+.nexainnercontainer
+{
+
+}
+
+.nexatransform
+{
+
+}
+
+.nexacontentsbox
+{
+  position:relative;
+  display:table-cell;
+  background-position:left center;
+  background-repeat:no-repeat;
+  vertical-align:middle;
+}
+.nexatextitem
+{
+  position:relative;
+  vertical-align:middle;
+  white-space:inherit;
+  word-wrap:inherit;
+  word-break:inherit;
+  text-decoration:inherit;
+}
+.nexaiconitem
+{
+  position:relative;
+  vertical-align:middle;
+  background-position:center center;
+  background-repeat:no-repeat;
+}
+
+.nexainput
+{
+  font:inherit;
+  color:inherit;
+  cursor:inherit;
+  letter-spacing:inherit;
+  word-spacing:inherit;
+  border:none;
+  outline:none;
+  background:transparent;
+  padding : 0px;  
+}
+
+.nexainput:-webkit-autofill 
+{
+	animation-name: nexainput_autofill;
+}
+
+.nexainput:not(:-webkit-autofill) 
+{
+	animation-name: nexainput_notautofill;
+}
+
+@keyframes nexainput_autofill { }
+
+@keyframes nexainput_notautofill { }
+
+.nexatextarea
+{
+  font:inherit;
+  color:inherit;
+  cursor:inherit;
+  line-height : inherit;
+  letter-spacing:inherit;
+  word-spacing:inherit;
+  white-space:pre;
+  word-wrap:normal;
+  border:none;
+  outline:none;
+  resize:none;
+  background:transparent;
+  padding : 0px;
+  box-sizing:border-box;		
+}
+
+.nexaleftalign
+{
+  text-align:left;
+}
+
+.nexarightalign
+{
+  text-align:right;
+}
+
+.nexacenteralign
+{
+  text-align:center;
+}
+
+.nexamap div *
+{
+  overflow:visible;
+}
+
+.ProgressBar,.ProgressBarControl
+{
+
+}
+
+.celltreeline
+{
+  border : 1px dotted #999999;
+}
+
+.Edit, .MaskEdit, .TextArea, .EditControl, .MaskEditControl, .TextAreaControl
+{
+  cursor:text;
+}
+.Button .nexacontentsbox, .ButtonControl .nexacontentsbox
+{
+  text-align:center;
+  background-position:center center;
+}
+
+.FileDownload  .nexacontentsbox, .FileDownloadControl .nexacontentsbox
+{
+  text-align:center;
+  background-position:center center;
+}
+
+.IconTextControl .nexacontentsbox, .IconControl .nexacontentsbox
+{
+  text-align:center;
+  background-position:center center;
+}
+
+.DatePickerDayItemControl .nexacontentsbox, .DatePickerWeekItemControl .nexacontentsbox, .TitleBarButtonControl .nexacontentsbox
+{
+  text-align:center;
+  background-position:center center;
+}
+
+.Sketch .nexacontentsbox
+{
+   text-align:center;
+}
+
+.MainFrame, .VScrollBarControl, .HScrollBarControl
+{
+  cursor:default;
+}
+
+.Grid .body .row .cell.checkbox_disable.dummy.dummy.dummy .cellcheckbox
+{
+	color : #ededed;
+}
+.Grid .body .row .cell.color_yellow.dummy.dummy.dummy
+{
+	background : #ffff00;
+}
+.Grid .body .row .cell.color_lightyellow.dummy.dummy.dummy
+{
+	background : #ffffe0;
+}
+.Grid .body .row .cell.color_red.dummy.dummy.dummy
+{
+	background : #ff0000;
+}
+.Grid .body .row .cell.color_lightpink.dummy.dummy.dummy
+{
+	background : #ffb6c1;
+}
+.Grid .body .row .cell.color_orange.dummy.dummy.dummy
+{
+	background : #ffa500;
+}
+.Grid .body .row .cell.color_oldlace.dummy.dummy.dummy
+{
+	background : #fdf5e6;
+}
+.Grid .body .row .cell.color_lightgreen.dummy.dummy.dummy
+{
+	background : #90ee90;
+}
+.Grid .body .row .cell.color_subtotal.dummy.dummy.dummy
+{
+	background : #ffffcc;
+	font : bold 12px "Nanum Gothic","Malgun Gothic","Arial";
+}
+.Grid.color_summary .summary
+{
+	background : #ccecff;
+	font : bold 12px "Nanum Gothic","Malgun Gothic","Arial";
+}
+.Grid .head .row .cell.color_yellow.dummy.dummy.dummy
+{
+	background : #ffff00;
+}
+#nexacontainer .Grid .body .row .cell.color_yellow.dummy.dummy.dummy[status=readonly]
+{
+	background : #ffff00;
+}
+#nexacontainer .Grid .body .row .cell.color_yellow.dummy.dummy.dummy[status=mouseover]
+{
+	background : #ffff00;
+}
+#nexacontainer .Grid .body .row .cell.color_yellow.dummy.dummy.dummy[status=focused]
+{
+	background : #ffff00;
+}
+#nexacontainer .Grid .body .row .cell.color_lightyellow.dummy.dummy.dummy[status=readonly]
+{
+	background : #ffffe0;
+}
+#nexacontainer .Grid .body .row .cell.color_lightyellow.dummy.dummy.dummy[status=mouseover]
+{
+	background : #ffffe0;
+}
+#nexacontainer .Grid .body .row .cell.color_lightyellow.dummy.dummy.dummy[status=focused]
+{
+	background : #ffffe0;
+}
+#nexacontainer .Grid .body .row .cell.color_red.dummy.dummy.dummy[status=readonly]
+{
+	background : #ff0000;
+}
+#nexacontainer .Grid .body .row .cell.color_red.dummy.dummy.dummy[status=mouseover]
+{
+	background : #ff0000;
+}
+#nexacontainer .Grid .body .row .cell.color_red.dummy.dummy.dummy[status=focused]
+{
+	background : #ff0000;
+}
+#nexacontainer .Grid .body .row .cell.color_lightpink.dummy.dummy.dummy[status=readonly]
+{
+	background : #ffb6c1;
+}
+#nexacontainer .Grid .body .row .cell.color_lightpink.dummy.dummy.dummy[status=mouseover]
+{
+	background : #ffb6c1;
+}
+#nexacontainer .Grid .body .row .cell.color_lightpink.dummy.dummy.dummy[status=focused]
+{
+	background : #ffb6c1;
+}
+#nexacontainer .Grid .body .row .cell.color_orange.dummy.dummy.dummy[status=readonly]
+{
+	background : #ffa500;
+}
+#nexacontainer .Grid .body .row .cell.color_orange.dummy.dummy.dummy[status=mouseover]
+{
+	background : #ffa500;
+}
+#nexacontainer .Grid .body .row .cell.color_orange.dummy.dummy.dummy[status=focused]
+{
+	background : #ffa500;
+}
+#nexacontainer .Grid .body .row .cell.color_oldlace.dummy.dummy.dummy[status=readonly]
+{
+	background : #fdf5e6;
+}
+#nexacontainer .Grid .body .row .cell.color_oldlace.dummy.dummy.dummy[status=mouseover]
+{
+	background : #fdf5e6;
+}
+#nexacontainer .Grid .body .row .cell.color_oldlace.dummy.dummy.dummy[status=focused]
+{
+	background : #fdf5e6;
+}
+#nexacontainer .Grid .body .row .cell.color_lightgreen.dummy.dummy.dummy[status=readonly]
+{
+	background : #90ee90;
+}
+#nexacontainer .Grid .body .row .cell.color_lightgreen.dummy.dummy.dummy[status=mouseover]
+{
+	background : #90ee90;
+}
+#nexacontainer .Grid .body .row .cell.color_lightgreen.dummy.dummy.dummy[status=focused]
+{
+	background : #90ee90;
+}
+#nexacontainer .Grid .body .row .cell.color_subtotal.dummy.dummy.dummy[status=readonly]
+{
+	background : #ffffcc;
+	font : bold 12px "Nanum Gothic","Malgun Gothic","Arial";
+}
+#nexacontainer .Grid .body .row .cell.color_subtotal.dummy.dummy.dummy[status=mouseover]
+{
+	background : #ffffcc;
+	font : bold 12px "Nanum Gothic","Malgun Gothic","Arial";
+}
+#nexacontainer .Grid .body .row .cell.color_subtotal.dummy.dummy.dummy[status=focused]
+{
+	background : #ffffcc;
+	font : bold 12px "Nanum Gothic","Malgun Gothic","Arial";
+}
+#nexacontainer .Grid.color_summary .summary[status=mouseover]
+{
+	background : #ccecff;
+	font : bold 12px "Nanum Gothic","Malgun Gothic","Arial";
+}
+#nexacontainer .Grid.color_summary .summary[status=focused]
+{
+	background : #ccecff;
+	font : bold 12px "Nanum Gothic","Malgun Gothic","Arial";
+}
+#nexacontainer .Grid .head .row .cell.color_yellow.dummy.dummy.dummy[status=mouseover]
+{
+	background : #ffff00;
+}
+#nexacontainer .Grid .head .row .cell.color_yellow.dummy.dummy.dummy[status=focused]
+{
+	background : #ffff00;
+}
+#nexacontainer .Grid .body .row .cell.color_yellow.dummy.dummy.dummy[userstatus=selected]
+{
+	background : #ffff00;
+}
+#nexacontainer .Grid .body .row .cell.color_lightyellow.dummy.dummy.dummy[userstatus=selected]
+{
+	background : #ffffe0;
+}
+#nexacontainer .Grid .body .row .cell.color_red.dummy.dummy.dummy[userstatus=selected]
+{
+	background : #ff0000;
+}
+#nexacontainer .Grid .body .row .cell.color_lightpink.dummy.dummy.dummy[userstatus=selected]
+{
+	background : #ffb6c1;
+}
+#nexacontainer .Grid .body .row .cell.color_orange.dummy.dummy.dummy[userstatus=selected]
+{
+	background : #ffa500;
+}
+#nexacontainer .Grid .body .row .cell.color_oldlace.dummy.dummy.dummy[userstatus=selected]
+{
+	background : #fdf5e6;
+}
+#nexacontainer .Grid .body .row .cell.color_lightgreen.dummy.dummy.dummy[userstatus=selected]
+{
+	background : #90ee90;
+}
+#nexacontainer .Grid .body .row .cell.color_subtotal.dummy.dummy.dummy[userstatus=selected]
+{
+	background : #ffffcc;
+	font : bold 12px "Nanum Gothic","Malgun Gothic","Arial";
+}
+#nexacontainer .Grid.color_summary .summary[status=disabled]
+{
+	background : #ccecff;
+	font : bold 12px "Nanum Gothic","Malgun Gothic","Arial";
+}
+#nexacontainer .Grid .body .row .cell.color_yellow.dummy.dummy.dummy[status=focused][userstatus=selected]
+{
+	background : #ffff00;
+}
+#nexacontainer .Grid .body .row .cell.color_yellow.dummy.dummy.dummy[status=disabled][userstatus=selected]
+{
+	background : #ffff00;
+}
+#nexacontainer .Grid .body .row .cell.color_lightyellow.dummy.dummy.dummy[status=focused][userstatus=selected]
+{
+	background : #ffffe0;
+}
+#nexacontainer .Grid .body .row .cell.color_lightyellow.dummy.dummy.dummy[status=disabled][userstatus=selected]
+{
+	background : #ffffe0;
+}
+#nexacontainer .Grid .body .row .cell.color_red.dummy.dummy.dummy[status=focused][userstatus=selected]
+{
+	background : #ff0000;
+}
+#nexacontainer .Grid .body .row .cell.color_red.dummy.dummy.dummy[status=disabled][userstatus=selected]
+{
+	background : #ff0000;
+}
+#nexacontainer .Grid .body .row .cell.color_lightpink.dummy.dummy.dummy[status=focused][userstatus=selected]
+{
+	background : #ffb6c1;
+}
+#nexacontainer .Grid .body .row .cell.color_lightpink.dummy.dummy.dummy[status=disabled][userstatus=selected]
+{
+	background : #ffb6c1;
+}
+#nexacontainer .Grid .body .row .cell.color_orange.dummy.dummy.dummy[status=focused][userstatus=selected]
+{
+	background : #ffa500;
+}
+#nexacontainer .Grid .body .row .cell.color_orange.dummy.dummy.dummy[status=disabled][userstatus=selected]
+{
+	background : #ffa500;
+}
+#nexacontainer .Grid .body .row .cell.color_oldlace.dummy.dummy.dummy[status=focused][userstatus=selected]
+{
+	background : #fdf5e6;
+}
+#nexacontainer .Grid .body .row .cell.color_oldlace.dummy.dummy.dummy[status=disabled][userstatus=selected]
+{
+	background : #fdf5e6;
+}
+#nexacontainer .Grid .body .row .cell.color_lightgreen.dummy.dummy.dummy[status=focused][userstatus=selected]
+{
+	background : #90ee90;
+}
+#nexacontainer .Grid .body .row .cell.color_lightgreen.dummy.dummy.dummy[status=disabled][userstatus=selected]
+{
+	background : #90ee90;
+}
+#nexacontainer .Grid .body .row .cell.color_subtotal.dummy.dummy.dummy[status=focused][userstatus=selected]
+{
+	background : #ffffcc;
+	font : bold 12px "Nanum Gothic","Malgun Gothic","Arial";
+}
+#nexacontainer .Grid .body .row .cell.color_subtotal.dummy.dummy.dummy[status=disabled][userstatus=selected]
+{
+	background : #ffffcc;
+	font : bold 12px "Nanum Gothic","Malgun Gothic","Arial";
+}
+#nexacontainer .Grid .head .row .cell.color_yellow.dummy.dummy.dummy[status=disabled][userstatus=selected]
+{
+	background : #ffff00;
+}

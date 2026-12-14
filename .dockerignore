@@ -1,0 +1,32 @@
+# 빌드 컨텍스트에서 제외할 것들.
+# 주의: temp/site 는 반드시 컨텍스트에 남아야 한다 (이미지의 /app/static 원본).
+
+.git
+.gitattributes
+.claude
+.idea
+.vscode
+*.iml
+.DS_Store
+
+target/
+*.log
+
+Dockerfile
+docker-compose.yml
+README.md
+LICENSE
+
+# 정찰 산출물 - 이미지에는 필요 없다 (temp/site 만 필요).
+temp/raw/
+temp/analysis/
+temp/assets/
+temp/datasets/
+temp/manifest.json
+temp/ANALYSIS.md
+temp/seeds.txt
+temp/seeds_extra.txt
+temp/seeds_mob.txt
+temp/seeds_screens.txt
+
+tools/

@@ -1,0 +1,42 @@
+@charset "utf-8";
+
+body#mainframe {margin:0;border:none;-ms-touch-action:none;}
+#block_node {width:0 !important; height:0 !important; display:none !important; position:absolute !important; top:-1000px !important; left:-1000px !important; background:transparent !important; color:transparent !important;}
+body#mainframe > .nexasimplecontainer[id="nexacontainer"] > .VFrameSet[id="mainframe.VFrameSet"] {top:0 !important;}
+
+/* netfunnel */
+#NetFunnel_Loading_Popup {
+	position : fixed !important;
+	z-index : 9999999999;
+}
+
+#NetFunnel_Loading_Popup div {
+	position : relative;
+	box-sizing : unset;
+	white-space : normal;
+}
+
+#NetFunnel_Loading_Popup img {
+	position : relative;
+}
+
+#NetFunnel_Waiting_Popup {
+	position : fixed !important;
+	z-index : 10000000000;
+	background: #ffffff;
+}
+
+#NetFunnel_Waiting_Popup div {
+	position : relative;
+	box-sizing : unset;
+	white-space : normal;
+}
+
+#NetFunnel_Waiting_Popup img {
+	position : relative;
+}
+
+#NetFunnel_Waiting_Popup table {
+	position : relative;
+	box-sizing : unset;
+}

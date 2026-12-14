@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!--
+    우석대 통합정보시스템(nwas.woosuk.ac.kr) 재현 - 내부망 CTF 실습 환경.
+
+    원본 스택 : TmaxSoft WebtoB + JEUS + Spring Framework 5.x + Spring Session + Nexacro N
+    재현 스택 : Spring Boot 2.7.18 / Java 17 / javax.servlet / WAR / JSP / Tomcat 9
+                (JEUS·WebtoB 는 상용이므로 대체. 서블릿 API 레벨은 동일하다.)
+
+    ※ 이 프로젝트는 실습용 복제본이며 실제 사이트로는 어떤 요청도 보내지 않는다.
+  -->
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>2.7.18</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>kr.ac.woosuk.nwas</groupId>
+  <artifactId>nwas</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <!--
+    WAR 패키징 필수.
+    Nexacro 런타임이 svcurl 을 `${location.protocol}//${location.host}/` 로 덮어쓰기 때문에
+    모든 .do 호출이 루트 절대경로로 나간다 → 컨텍스트 패스가 반드시 "" 여야 한다.
+    아래 <finalName>ROOT</finalName> 가 그것을 보장한다 (webapps/ROOT.war).
+  -->
+  <packaging>war</packaging>
+
+  <name>nwas</name>
+  <description>Woosuk NWAS replica for internal CTF lab</description>
+
+  <properties>
+    <java.version>17</java.version>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!--
+      외부 Tomcat 9 에 배포하므로 컨테이너가 제공한다.
+      spring-boot-maven-plugin 이 repackage 할 때 provided 의존성을 WEB-INF/lib-provided 로
+      넣어주므로 `java -jar ROOT.war` 단독 실행도 그대로 동작한다.
+    -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-tomcat</artifactId>
+      <scope>provided</scope>
+    </dependency>
+
+    <!--
+      JSP 렌더링용 Jasper.
+      scope 를 provided 로 둔 이유(중요):
+        - compile 로 두면 tomcat-embed-core 까지 WEB-INF/lib 에 딸려 들어가
+          외부 Tomcat 9 의 catalina 클래스와 중복되어 배포가 깨진다.
+        - provided 여도 (a) 외부 Tomcat 은 자체 Jasper 로, (b) mvn spring-boot:run 은
+          provided 클래스패스로, (c) java -jar 는 WEB-INF/lib-provided 로
+          세 경로 모두에서 JSP 가 정상 렌더링된다.
+    -->
+    <dependency>
+      <groupId>org.apache.tomcat.embed</groupId>
+      <artifactId>tomcat-embed-jasper</artifactId>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- JSTL 은 Tomcat 이 제공하지 않으므로 반드시 WAR 에 포함한다 (c:if / c:out) -->
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>jstl</artifactId>
+    </dependency>
+
+    <!--
+      원본이 Spring Session 을 쓰므로 API 를 맞춰 둔다.
+      저장소 구현체는 붙이지 않고 application.yml 의 spring.session.store-type=none 으로
+      서블릿 컨테이너 기본 세션을 사용한다(세션 쿠키 이름만 SESSION 으로 맞춤).
+    -->
+    <dependency>
+      <groupId>org.springframework.session</groupId>
+      <artifactId>spring-session-core</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-configuration-processor</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <!-- Tomcat 루트 컨텍스트 배포용. 산출물은 target/ROOT.war -->
+    <finalName>ROOT</finalName>
+
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-war-plugin</artifactId>
+        <configuration>
+          <!-- web.xml 없이 SpringBootServletInitializer 로 부팅한다 -->
+          <failOnMissingWebXml>false</failOnMissingWebXml>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

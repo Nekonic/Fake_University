@@ -1,0 +1,97 @@
+@charset "utf-8";
+.invisible { overflow: hidden; position: absolute; top: -100px; left: 0; width: 1px; height: 1px; font-size: 0; line-height: 0; z-index:0;}
+body {background:#f3f3f3;}
+.wrap {width:100%; position:relative; margin:auto; clear:both;}
+
+.login_top_back {position:fixed; width:100%; height:55%; top:0; left:0; margin:auto; z-index:1; background:url(/common/image/login_top.png); background-repeat:no-repeat; background-size:cover; background-position:center;}
+.login_bottom_back {position:fixed; width:100%; height:45%; bottom:0; right:0; margin:auto; z-index:1; background:url(/common/image/login_bottom.png); background-repeat:no-repeat; background-position:center right;}
+.login_wrap {position:fixed; width:1000px; max-width:90%; height:460px; top:0; right:0; bottom:0; left:0; margin:auto; z-index:2;}
+.login_title {text-align:center;}
+.login_title > img {text-align:center;}
+
+.login_box {position:relative; background:#ffffff; margin-top:35px; overflow:hidden; padding:10px; background:#ffffff; /* background-image:url(/common/image/login_form.png); background-repeat:no-repeat; background-size:cover; background-position:center; */ box-sizing:border-box; border-radius:16px;}
+.login_left {position:relative; width:35%; margin:73px 0; float:left; overflow:hidden; text-align:center;}
+.login_left > img {}
+.login_left > p {font-size:24px; color:#333333; margin-top:20px; line-height:1.6;}
+.login_left > p > strong {display:block; color:#333333; font-weight:bold;}
+.login_left > p > strong > span {color:#d6680f; font-weight:bold;}
+
+.login_form {position:relative; width:65%; margin:40px 0; float:left; overflow:hidden;}
+.login_form > .inner {position:relative; padding:20px; overflow:hidden;}
+
+.login_input_box {position:relative; width:70%; float:left;}
+.login_input {position:relative; width:100%; height:45px; margin:20px auto;}
+.login_input > label {position:absolute; width:100px; height:45px; top:0; left:0; display:block; text-align:left; padding:10px 15px; box-sizing:border-box; color:#333333; z-index:2;}
+.login_input > label > span {display:inline-block; *display:inline; margin:auto; color:#333333;}
+.login_input > .input {position:absolute; width:100%; top:0; left:0; z-index:1;}
+.login_input > .input > input {display:block; position:absolute; width:100%; height:45px; padding:10px 10px 10px 100px; background:transparent; border:1px solid #bdbdbd; box-sizing:border-box; z-index:1;}
+.login_input > .input > input:hover,
+.login_input > .input > input:focus,
+.login_input > .input > input:active {outline: none; border:1px solid #024287; transition: border ease 0.7s 0s;}
+.login_input > .input > .placeholder {display:none; position:absolute; top:0; left:0; padding: 10px 10px 10px 100px; font: 17px/1.5 "NotoSansKR"; color:#666666}
+.login_input > .input > .placeholder.active {display:block;}
+
+
+.login_input02 {position:relative; overflow:hidden; width:100%; margin:20px auto;}
+.login_select {position:relative; width:30%; float:right;}
+.login_select > select {width:100%; height:40px; padding: 0 30px 0 10px; border:1px solid #bdbdbd; box-sizing: border-box; background:#ffffff; background-image:url(/common/image/select.png); background-size:15px auto; background-position:calc(100% - 10px) center; background-repeat:no-repeat; color:#333333;}
+.login_select > select:hover,
+.login_select > select:focus,
+.login_select > select:active {outline: none; border:1px solid #024287; transition: border ease 0.7s 0s;}
+
+.capslock_msg {display:none; position: absolute; top:50px; right: 0; background: #d55028; color: #fff; padding: 3px 12px; border-radius: 12px; font-size: 15px; z-index:1;}
+.capslock_msg.show {display:block;}
+
+.login_save {position:relative; width:70%; float:left;}
+.login_save > input {margin-left:5px;}
+.login_save > label {color:#333333; height:40px; line-height:40px; margin-left:10px;}
+
+.login_button_box {position:relative; width:30%; float:right;}
+.login_button {position:relative; overflow:hidden; text-align:center; margin:20px 15px;}
+.login_button > button {cursor:pointer; width:100%; height:115px; background:#024287; color:#ffffff; padding:10px 0;}
+.login_button > button:hover,
+.login_button > button:focus,
+.login_button > button:active {outline: none; background:#0953a0; transition: background ease 0.2s 0s;}
+
+.loading {position:fixed; width:100%; height:100%; top:0; left:0; margin:auto; z-index:9999; background:transparent}
+.loading > img {position:fixed; top:0; left:0; bottom:0; right:0; margin:auto;}
+
+@media screen and (max-width: 1024px) {
+	.login_input_box {width:65%;}
+	.login_button_box {width:35%;}
+	.login_save {width:60%;}
+	.login_select {width:40%;}
+	.login_left > p {font-size:21px;}
+}
+
+@media screen and (max-width: 768px) {
+	.login_wrap {height:465px;}
+	.login_title {display:none;}
+	.login_box {margin-top:0; padding:20px 10px;}
+	.login_left {width:100%; margin:10px 0;}
+	.login_left > img {width:80px;}
+	.login_left > p {font-size:19px;}
+	.login_form {width:100%; max-width:500px; margin:auto; padding: 15px 0; float:none;}
+	.login_form > .inner {padding:5px;}
+	.login_input_box {width:100%;}
+	.login_input {margin:10px auto;}
+	.login_input > label {width:85px; padding:10px 10px;}
+	.login_input > .input > input {padding:10px 10px 10px 85px;}
+	.login_input02 {margin:10px auto;}
+	.login_button_box {width:100%; margin:0;}
+	.login_button {margin:0;}
+	.login_button > button {height:45px; line-height:45px; padding:0;}
+}
+
+/* NOSCRIPT */
+.noscript {width:100%; height: 40px; margin:auto; position: fixed; z-index: 99999999;}
+.noscript p {width:100%; padding:10px 0;text-align:center; background:#f55322; color:#fff; font-size:13px;}
+
+/* ie_error */
+.ie_error {width:100%; height: 40px; margin:auto; position: fixed; z-index: 99999999;}
+.ie_error p {width:100%; padding:10px 0;text-align:center; background:#006999; color:#fff; font-size:13px;}
+.ie_error a {margin-left:20px; border-bottom:1px solid #fff; color:#fff; font-size:13px;}
+
+/* disable cookie */
+.disabledCookie {width:100%; height: 40px; margin:auto; position: fixed; z-index: 99999999;}
+.disabledCookie p {width:100%; padding:10px 0;text-align:center; background:#d55028; color:#fff; font-size:13px;}

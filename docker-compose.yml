@@ -1,0 +1,70 @@
+# ===========================================================================
+# 우석대 통합정보시스템 재현 - 내부망 CTF 실습 환경
+#
+#   docker compose build
+#   docker compose up -d
+#   http://127.0.0.1:8080/main/index.do
+#
+# 실제 사이트(nwas.woosuk.ac.kr)로는 어떤 요청도 나가지 않는다.
+# ===========================================================================
+
+services:
+  nwas:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nwas-ctf:latest
+    container_name: nwas
+    hostname: nwas
+
+    # 루프백에만 바인딩한다.
+    # 실습망 전체에 열려면 "8080:8080" 으로 바꾼다 (외부 인터넷에는 노출하지 말 것).
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    environment:
+      NWAS_STATIC_ROOT: /app/static
+      TZ: Asia/Seoul
+      # 필요하면 여기서 부트스트랩 전역값을 덮어쓴다.
+      # NWAS_OPER_ENV: production   # ErrorMsg 마스킹 + NetFunnel 실호출까지 원본과 동일하게
+      # NWAS_APP_URL: http://nwas.local:8080
+
+    networks:
+      - nwas-net
+
+    # 정적 스냅샷을 컨테이너 재빌드 없이 갈아끼우고 싶을 때 사용한다.
+    # volumes:
+    #   - ./temp/site:/app/static:ro
+
+    healthcheck:
+      # 이미지에 curl 이 없을 수 있으므로 bash 의 /dev/tcp 로 포트만 확인한다.
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/8080' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+    restart: unless-stopped
+
+networks:
+  # -----------------------------------------------------------------------
+  # 실습 전용 사설 브리지 네트워크.
+  #
+  # 이 컴포즈 파일이 만드는 컨테이너들만 서로 통신하고, 호스트에서는 위에서
+  # 퍼블리시한 127.0.0.1:8080 으로만 닿는다. 기본 bridge 네트워크에 붙은
+  # 다른 프로젝트의 컨테이너와 격리하기 위해 이름을 명시적으로 고정했다.
+  #
+  # 컨테이너의 아웃바운드(인터넷)까지 완전히 끊고 싶다면 아래 `internal: true`
+  # 주석을 해제한다. 그러면 /nx/callAjax.do 의 SSRF 재현(원본 결함)이 실제
+  # 외부 호스트로 나가는 사고를 구조적으로 막을 수 있다.
+  # 단, Docker 버전에 따라 internal 네트워크에서는 포트 퍼블리시가 동작하지
+  # 않을 수 있으므로 up 이후 반드시 접속 확인을 하고 쓸 것.
+  # -----------------------------------------------------------------------
+  nwas-net:
+    name: nwas-net
+    driver: bridge
+    # internal: true
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.28.10.0/24

@@ -1,0 +1,64 @@
+# --- 로그인 페이지 (비인증) ---
+https://nwas.woosuk.ac.kr/favicon.ico
+https://nwas.woosuk.ac.kr/common/css/reset.css
+https://nwas.woosuk.ac.kr/common/css/login.css
+https://nwas.woosuk.ac.kr/common/css/nexacro.css
+https://nwas.woosuk.ac.kr/common/js/jquery-1.8.2.min.js
+https://nwas.woosuk.ac.kr/common/js/jquery-ui-1.10.2.min.js
+https://nwas.woosuk.ac.kr/common/js/rsa.js
+https://nwas.woosuk.ac.kr/common/js/jsbn.js
+https://nwas.woosuk.ac.kr/common/js/prng4.js
+https://nwas.woosuk.ac.kr/common/js/rng.js
+https://nwas.woosuk.ac.kr/common/js/login.js
+https://nwas.woosuk.ac.kr/common/js/nexacro.js
+# --- Nexacro 런타임 ---
+https://nwas.woosuk.ac.kr/ui/nexacrolib/framework/Framework.js
+https://nwas.woosuk.ac.kr/ui/nexacrolib/component/CompBase.js
+https://nwas.woosuk.ac.kr/ui/nexacrolib/component/ComComp.js
+https://nwas.woosuk.ac.kr/ui/nexacrolib/component/Grid.js
+https://nwas.woosuk.ac.kr/ui/nexacrolib/component/DeviceAPI.js
+https://nwas.woosuk.ac.kr/ui/nexacrolib/component/ListView.js
+https://nwas.woosuk.ac.kr/ui/nexacrolib/component/EcoLibrary.js
+https://nwas.woosuk.ac.kr/ui/nexacrolib/component/IjectJS.js
+https://nwas.woosuk.ac.kr/ui/nexacrolib/component/ComService.js
+https://nwas.woosuk.ac.kr/ui/nexacrolib/component/ExtComp.js
+https://nwas.woosuk.ac.kr/ui/nexacrolib/component/RdReport.js
+https://nwas.woosuk.ac.kr/ui/nexacrolib/component/Previewer.js
+https://nwas.woosuk.ac.kr/ui/nexacrolib/component/Wysiwyg.js
+https://nwas.woosuk.ac.kr/ui/nexacrolib/component/Chart.js
+https://nwas.woosuk.ac.kr/ui/nexacrolib/component/NxPivot.js
+https://nwas.woosuk.ac.kr/ui/environment.xml.js
+https://nwas.woosuk.ac.kr/nexacro/NexacroN_client_license.xml
+https://nwas.woosuk.ac.kr/netfunnel/netfunnel.js
+# --- 앱 정의 / 프레임 / 라이브러리 ---
+https://nwas.woosuk.ac.kr/ui/AppMainFrame.xadl.js
+https://nwas.woosuk.ac.kr/ui/Frame/Login.xfdl.js
+https://nwas.woosuk.ac.kr/ui/Frame/LeftFrame.xfdl.js
+https://nwas.woosuk.ac.kr/ui/Frame/TopFrame.xfdl.js
+https://nwas.woosuk.ac.kr/ui/Frame/MDIFrame.xfdl.js
+https://nwas.woosuk.ac.kr/ui/Frame/MainFrame.xfdl.js
+https://nwas.woosuk.ac.kr/ui/Lib/comInclude.xjs.js
+https://nwas.woosuk.ac.kr/ui/Lib/comConstants.xjs.js
+https://nwas.woosuk.ac.kr/ui/Lib/comDataset.xjs.js
+https://nwas.woosuk.ac.kr/ui/Lib/comGrid.xjs.js
+https://nwas.woosuk.ac.kr/ui/Lib/comForm.xjs.js
+https://nwas.woosuk.ac.kr/ui/Lib/comValidation.xjs.js
+https://nwas.woosuk.ac.kr/ui/Lib/comChart.xjs.js
+https://nwas.woosuk.ac.kr/ui/Lib/comReport.xjs.js
+https://nwas.woosuk.ac.kr/ui/Lib/comPreviewer.xjs.js
+https://nwas.woosuk.ac.kr/ui/Lib/comFile.xjs.js
+https://nwas.woosuk.ac.kr/ui/Lib/comWsFile.xjs.js
+https://nwas.woosuk.ac.kr/ui/Lib/comWoosuk.xjs.js
+https://nwas.woosuk.ac.kr/ui/Lib/comFunction.xjs.js
+# --- 포틀릿 ---
+https://nwas.woosuk.ac.kr/ui/Portlet/MainPortlet_M10.xfdl.js
+https://nwas.woosuk.ac.kr/ui/Portlet/PortletFragment_M03.xfdl.js
+https://nwas.woosuk.ac.kr/ui/Portlet/PortletFragment_M05.xfdl.js
+https://nwas.woosuk.ac.kr/ui/Portlet/PortletFragment_M06.xfdl.js
+https://nwas.woosuk.ac.kr/ui/Portlet/PortletFragment_M08.xfdl.js
+# --- 테마 (appTeal) ---
+https://nwas.woosuk.ac.kr/ui/_resource_/_theme_/appTeal/theme_chrome.css
+https://nwas.woosuk.ac.kr/ui/_resource_/_theme_/appTeal/theme.map.js
+https://nwas.woosuk.ac.kr/ui/_resource_/_theme_/appTeal/xcssrc_grid_cell_style_chrome.css
+https://nwas.woosuk.ac.kr/ui/_resource_/_theme_/appTeal/xcssrc_grid_cell_style.map.js
+https://nwas.woosuk.ac.kr/ui/Img/waitimage.gif

@@ -1,0 +1,104 @@
+# ---------------------------------------------------------------------------
+# 우석대 통합정보시스템(nwas.woosuk.ac.kr) 재현 - 내부망 CTF 실습 환경
+# 모든 사용자 데이터는 합성값이다. 실제 사이트로 나가는 통신은 존재하지 않는다.
+# ---------------------------------------------------------------------------
+
+server:
+  port: 8080
+  servlet:
+    # ROOT 컨텍스트 필수. Nexacro 가 svcurl 을 https://host/ 로 덮어쓰므로
+    # 모든 .do 호출이 루트 절대경로로 나간다.
+    context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+    session:
+      # 원본 getSessionTimer.do 의 maxInactiveInterval = 7200 과 일치시킨다.
+      timeout: 2h
+      cookie:
+        # SESSION 쿠키는 Spring Session(SessionConfig)이 발급한다. 여기는 컨테이너
+        # 자체 세션용이라 기본 이름을 그대로 둔다 - 같은 이름을 쓰면 쿠키가 겹친다.
+        # (Spring Session 이 요청을 감싸므로 실제로는 컨테이너 세션이 생성되지 않는다)
+        name: JSESSIONID
+        path: /
+        http-only: true
+        secure: false
+  error:
+    # 404/500 은 NwasErrorController 가 직접 처리한다.
+    whitelabel:
+      enabled: false
+  # 서버 지문(Server 헤더)은 남기지 않는다. Tomcat 9 는 기본적으로 보내지 않고,
+  # 애플리케이션이 실수로 넣은 값은 WebMvcConfig 의 커넥터 커스터마이저가 제거한다.
+
+spring:
+  application:
+    name: nwas
+  mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp
+  web:
+    resources:
+      # 기본 /** 정적 매핑을 끄고 WebMvcConfig 가 선언한 경로만 서빙한다.
+      # (원본에 없는 경로가 우연히 열리는 것을 막는다)
+      add-mappings: false
+  session:
+    # Spring Boot 의 세션 자동설정은 끈다. SessionConfig 가 @EnableSpringHttpSession 과
+    # MapSessionRepository 를 직접 선언해서 세션 ID 를 UUID 로 만들고 쿠키를 base64 로
+    # 인코딩한다 (원본 SESSION 쿠키 형식과 일치시키기 위함).
+    store-type: none
+  jackson:
+    default-property-inclusion: non_null
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+logging:
+  level:
+    root: INFO
+    kr.ac.woosuk.nwas: DEBUG
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
+
+# ---------------------------------------------------------------------------
+# 애플리케이션 고유 설정 (NwasProperties 가 바인딩)
+# ---------------------------------------------------------------------------
+nwas:
+  # 수집된 원본 정적 리소스 루트. 도커에서는 /app/static.
+  static-root: ${NWAS_STATIC_ROOT:/Users/nekonic/Documents/GitHub/Fake_University/.claude/worktrees/school-site-snapshot-tool-51a169/temp/site}
+
+  # index.do 인라인 스크립트가 initialData 로 주입하는 값들 (ANALYSIS 3절)
+  site-title: "우석대학교 - 통합정보시스템"
+  app-url: ${NWAS_APP_URL:http://localhost:8080}
+  portal-url: ${NWAS_PORTAL_URL:http://localhost:8080}
+  # gv_reportUrl - m-Report 서브시스템은 구현 대상이 아니므로 자기 자신을 가리킨다.
+  report-url: ${NWAS_REPORT_URL:http://localhost:8080/rd/}
+  ui-path: /ui
+  language: ko
+
+  # gv_operEnv.
+  # 원본은 "production" 이지만 development 로 두면
+  #   - gfn_netfunnel 이 NetFunnel 서버 없이 즉시 콜백 (comWoosuk.xjs.js)
+  #   - ErrorMsg 마스킹([ERROR-9998] …)이 꺼져 실습 중 원인 파악이 쉬움
+  # 다중창 차단은 operEnv != "local" 이면 그대로 켜지므로 CTF 소재는 유지된다.
+  oper-env: ${NWAS_OPER_ENV:development}
+
+  # 클라이언트 hidden 으로 노출되는 권한 구분자. CC00501 = 학생.
+  # CTF: 원본 동작 그대로 (검증 없음)
+  user-div-rcd: CC00501
+
+  # gv_checkSugangNetfunnel (원본에서도 gfn_sugangNetfunnel 이 값을 덮어써 무의미하다)
+  check-sugang-netfunnel: false
+
+  # 서블릿 세션 설정. 외부 Tomcat 배포에서는 server.servlet.session.* 가 적용되지
+  # 않으므로 WebMvcConfig 의 ServletContextInitializer 가 이 값으로 다시 세팅한다.
+  session-cookie-name: SESSION
+  session-timeout-seconds: 7200
+
+  # 실습용 합성 계정. 개인정보 아님.
+  test-account:
+    login-id: "20240001"
+    password: "test1234"

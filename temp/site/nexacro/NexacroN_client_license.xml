@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><license version="1.2">
+  <product>
+    <name>Nexacro N</name>
+    <version>21</version>
+    <function/>
+  </product>
+  <customer>
+    <name>통합정보시스템_고도화</name>
+    <developerCount>0</developerCount>
+    <rootDomain>nwas.woosuk.ac.kr,210.93.6.130,210.93.6.131</rootDomain>
+    <targetPlatform>Windows,WindowsRT,macOS,iOS,Android</targetPlatform>
+  </customer>
+  <date>
+    <activation>2022-02-10</activation>
+    <term>0</term>
+  </date>
+  <key>JP6X4JZZN3BUYS5AHG2SDEPX1KNY5HPG7</key>
+  <SignatureValue>i6jox95N7jCCVYye+E1iRKmU2WJXbTRMGHogTC/cw/T5aNMqBrCYVJz/+kWUysLw
+gR9OMFoV3Ic/sxgc3vw4SWjHNsvyZdrNIRkkjpNM8ISHzdpJdzEvKj4a+l0nlSId
+cWQp5AdubUoAiXW/XA1qu2SOLxPVwukMheTJiQQPA7zncOyAbwwTmHJYk0IN3EtU
+QPR/8tNEWreDFljlBJK2kQaV/w7PNMq8NdUJWc4hZ6JBb4mewak7aB3vxSKxI8V9
+RvCSWVRAn69vVeIxqo41TFOP1w9CIL82tFG7RaV+JRje/QKwBGsmjY1jMHMPaP2l
+wWnkSU5Q3V4JYEideEBxYQ==</SignatureValue>
+</license>
